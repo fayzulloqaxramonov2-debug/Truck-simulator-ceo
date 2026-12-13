@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/fleet.css" />
+    <link rel="stylesheet" href="css/emploees.css" />
+    <link rel="stylesheet" href="css/map.css" />
+    <link rel="stylesheet" href="css/office-panels.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+    />
+
+    <title>Global Empire: CEO</title>
+  </head>
+
+  <body>
+    <!-- =========================
+       MAIN MENU
+  ========================= -->
+
+    <main class="menu" id="mainMenu">
+      <section class="menu-content">
+        <div class="logo">
+          <div class="logo-main">GLOBAL EMPIRE</div>
+          <div class="logo-sub">CEO</div>
+        </div>
+
+        <p class="tagline">Build. Manage. Conquer.</p>
+
+        <div class="menu-buttons">
+          <button id="newGameBtn">
+            <span>▶</span>
+            New Game
+          </button>
+
+          <button id="continueBtn">
+            <span>↻</span>
+            Continue
+          </button>
+
+          <button id="settingsBtn">
+            <span>⚙</span>
+            Settings
+          </button>
+
+          <button id="creditsBtn">
+            <span>◆</span>
+            Credits
+          </button>
+
+          <button id="exitBtn">
+            <span>×</span>
+            Exit
+          </button>
+        </div>
+
+        <div class="version">Alpha 0.1.0</div>
+      </section>
+    </main>
+
+    <!-- =========================
+       COMPANY CREATION
+  ========================= -->
+
+    <section class="company-creation" id="companyCreation">
+      <div class="creation-panel">
+        <button class="back-button" id="backButton">← Back</button>
+
+        <div class="creation-header">
+          <div class="creation-title">CREATE YOUR COMPANY</div>
+
+          <div class="creation-subtitle">Build your business empire</div>
+        </div>
+
+        <div class="form-group">
+          <label for="ceoName"> CEO NAME </label>
+
+          <input
+            type="text"
+            id="ceoName"
+            placeholder="Enter CEO name"
+            maxlength="30"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="companyName"> COMPANY NAME </label>
+
+          <input
+            type="text"
+            id="companyName"
+            placeholder="Enter company name"
+            maxlength="40"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="country"> STARTING COUNTRY </label>
+
+          <select id="country">
+            <option value="uzbekistan">Uzbekistan</option>
+
+            <option value="germany">Germany</option>
+
+            <option value="usa">United States</option>
+
+            <option value="france">France</option>
+
+            <option value="uk">United Kingdom</option>
+
+            <option value="japan">Japan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label> DIFFICULTY </label>
+
+          <div class="difficulty-options">
+            <button class="difficulty active" data-difficulty="easy">
+              <strong>Easy</strong>
+              <span> More starting capital </span>
+            </button>
+
+            <button class="difficulty" data-difficulty="normal">
+              <strong>Normal</strong>
+              <span> Recommended </span>
+            </button>
+
+            <button class="difficulty" data-difficulty="hard">
+              <strong>Hard</strong>
+              <span> Less capital, higher challenge </span>
+            </button>
+          </div>
+        </div>
+
+        <button class="start-company" id="startCompany">START COMPANY</button>
+      </div>
+    </section>
+
+    <!-- =========================
+       CEO OFFICE
+  ========================= -->
+
+    <section class="ceo-office" id="ceoOffice">
+      <header class="office-header">
+        <div>
+          <div class="office-title">CEO OFFICE</div>
+
+          <div class="office-company" id="officeCompany">Company</div>
+        </div>
+
+        <div class="office-ceo" id="officeCEO">CEO</div>
+      </header>
+
+      <div class="office-content">
+        <!-- STATS -->
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span> Balance </span>
+
+            <strong id="officeBalance"> $0 </strong>
+          </div>
+
+          <div class="stat-card">
+            <span> Income </span>
+
+            <strong id="officeIncome"> $0 </strong>
+          </div>
+
+          <div class="stat-card">
+            <span> Expenses </span>
+
+            <strong id="officeExpenses"> $0 </strong>
+          </div>
+
+          <div class="stat-card">
+            <span> Profit </span>
+
+            <strong id="officeProfit"> $0 </strong>
+          </div>
+        </div>
+
+        <!-- COMPANY INFO -->
+
+        <div class="company-info">
+          <div class="info-card">
+            <span> Company Level </span>
+
+            <strong id="officeLevel"> 1 </strong>
+          </div>
+
+          <div class="info-card">
+            <span> Reputation </span>
+
+            <strong id="officeReputation"> 0 </strong>
+          </div>
+
+          <div class="info-card">
+            <span> Country </span>
+
+            <strong id="officeCountry"> - </strong>
+          </div>
+
+          <div class="info-card">
+            <span> Difficulty </span>
+
+            <strong id="officeDifficulty"> - </strong>
+          </div>
+        </div>
+
+        <!-- OFFICE ACTIONS -->
+
+        <div class="office-actions">
+          <button data-action="fleet">
+            <span>🚛</span>
+
+            <span data-i18n="fleet">Fleet</span>
+          </button>
+
+          <button data-action="employees">
+            <span>👥</span>
+
+            <span data-i18n="employees">Employees</span>
+          </button>
+
+          <button data-action="contracts">
+            <span>📄</span>
+
+            <span data-i18n="contracts">Contracts</span>
+          </button>
+
+          <button data-action="finance">
+            <span>💰</span>
+
+            <span data-i18n="finance">Finance</span>
+          </button>
+
+          <button id="worldMapButton">
+            <span>🌍</span>
+
+            <span data-i18n="worldMap">World Map</span>
+          </button>
+
+          <button data-action="settings">
+            <span>⚙</span>
+
+            <span data-i18n="settings">Settings</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+       FLEET SCREEN
+  ========================= -->
+
+    <section class="fleet-screen" id="fleetScreen">
+      <header class="fleet-header">
+        <button class="back-fleet">← BACK</button>
+
+        <div>
+          <div class="fleet-title" data-i18n="fleet">FLEET</div>
+
+          <div class="fleet-subtitle" id="fleetCompany">Company Fleet</div>
+        </div>
+
+        <div class="fleet-balance" id="fleetBalance">$0</div>
+      </header>
+
+      <div class="fleet-layout">
+        <!-- BRANDS -->
+
+        <aside class="fleet-brands">
+          <div class="panel-title" data-i18n="fleetMenu">FLEET MENU</div>
+
+          <button class="brand-button fleet-view-button active" data-fleet-view="my-fleet">
+            <span data-i18n="myFleet">MY FLEET</span>
+          </button>
+
+          <button class="brand-button fleet-view-button" data-fleet-view="buy-truck">
+            <span data-i18n="buyTruck">BUY TRUCK</span>
+          </button>
+
+          <div class="panel-title fleet-brands-title" data-i18n="brands">BRANDS</div>
+
+          <button class="brand-button active" data-brand="ALL">
+            <span data-i18n="all">ALL</span>
+          </button>
+
+          <button class="brand-button" data-brand="SCANIA">SCANIA</button>
+
+          <button class="brand-button" data-brand="VOLVO">VOLVO</button>
+
+          <button class="brand-button" data-brand="MAN">MAN</button>
+
+          <button class="brand-button" data-brand="MERCEDES">MERCEDES</button>
+        </aside>
+
+        <!-- CENTER -->
+
+        <main class="truck-list">
+          <section class="fleet-section" id="myFleetSection">
+            <div class="panel-title" data-i18n="myFleet">MY FLEET</div>
+            <div id="myFleet">
+              <div class="empty-fleet" data-i18n="noTrucks">No trucks in your fleet</div>
+            </div>
+          </section>
+
+          <section class="fleet-section market-section" id="truckMarketSection" hidden>
+            <div class="panel-title" data-i18n="truckMarket">TRUCK MARKET</div>
+            <div id="truckList"></div>
+          </section>
+        </main>
+
+        <!-- DETAILS -->
+
+        <aside class="truck-details">
+          <div class="panel-title" data-i18n="truckDetails">TRUCK DETAILS</div>
+
+          <div id="truckDetails">
+            <div class="empty-details" data-i18n="selectTruck">Select a truck</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================
+       EMPLOYEES SCREEN
+  ========================= -->
+
+    <section class="employees-screen" id="employeesScreen">
+      <!-- HEADER -->
+
+      <header class="employees-header">
+        <button class="back-employees" id="backEmployees">← BACK</button>
+
+        <div>
+          <div class="employees-title" data-i18n="employees">EMPLOYEES</div>
+
+          <div class="employees-subtitle" id="employeesCompany">
+            Company Employees
+          </div>
+        </div>
+
+        <div class="employees-balance" id="employeesBalance">$0</div>
+      </header>
+
+      <!-- EMPLOYEES LAYOUT -->
+
+      <div class="employees-layout">
+        <!-- LEFT -->
+
+        <aside class="employees-menu">
+          <div class="panel-title" data-i18n="employeeMenu">EMPLOYEE MENU</div>
+
+          <button class="employee-view-button active" data-employee-view="my-employees">
+            <span data-i18n="myEmployees">MY EMPLOYEES</span>
+          </button>
+
+          <button class="employee-view-button" data-employee-view="hiring-market">
+            <span data-i18n="hiringMarket">HIRING MARKET</span>
+          </button>
+
+          <div class="panel-title employee-departments-title" data-i18n="departments">
+            DEPARTMENTS
+          </div>
+
+          <button class="employee-category active" data-category="ALL">
+            <span data-i18n="all">ALL</span>
+          </button>
+
+          <button class="employee-category" data-category="DRIVERS">
+            <span data-i18n="drivers">DRIVERS</span>
+          </button>
+
+          <button class="employee-category" data-category="MANAGERS">
+            <span data-i18n="managers">MANAGERS</span>
+          </button>
+
+          <button class="employee-category" data-category="ACCOUNTANTS">
+            <span data-i18n="accountants">ACCOUNTANTS</span>
+          </button>
+        </aside>
+
+        <!-- CENTER -->
+
+        <main class="employees-list">
+          <!-- MY EMPLOYEES -->
+
+          <section class="employee-section" id="myEmployeesSection">
+            <div class="panel-title" data-i18n="myEmployees">MY EMPLOYEES</div>
+
+            <div id="employeeList">
+              <div class="empty-employees" data-i18n="noEmployees">No employees hired</div>
+            </div>
+          </section>
+
+          <!-- HIRING MARKET -->
+
+          <section class="employee-section employee-market-section" id="hiringMarketSection" hidden>
+            <div class="panel-title" data-i18n="hiringMarket">HIRING MARKET</div>
+
+            <div id="employeeMarket"></div>
+          </section>
+        </main>
+
+        <!-- RIGHT -->
+
+        <aside class="employee-details">
+          <div class="panel-title" data-i18n="employeeDetails">EMPLOYEE DETAILS</div>
+
+          <div id="employeeDetails">
+            <div class="empty-employee-details" data-i18n="selectEmployee">Select an employee</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <!-- =========================
+       WORLD MAP
+  ========================= -->
+
+    <section class="map-screen" id="worldMapScreen">
+      <header class="map-header">
+        <button id="backWorldMap" type="button">← OFFICE</button>
+        <div>
+          <div class="map-title">WORLD MAP</div>
+          <div class="map-subtitle">Cargo routes and delivery</div>
+        </div>
+        <div class="map-balance" id="mapBalance">$0</div>
+      </header>
+
+      <div class="map-workspace">
+        <div id="map" aria-label="Cities and cargo routes in Uzbekistan"></div>
+
+        <aside class="map-sidebar">
+          <section class="map-card">
+            <h2>New route</h2>
+            <p class="map-hint">
+              Distances are approximate. 1 in-game hour equals 1 real-time minute.
+            </p>
+
+            <label for="mapTruck">Trucks</label>
+            <select id="mapTruck"></select>
+
+            <label for="mapDestination">City of address</label>
+            <select id="mapDestination"></select>
+
+            <label for="mapCargoType">Cargo type</label>
+            <select id="mapCargoType">
+              <option value="food">Food · 10 t </option>
+              <option value="textiles">Textiles · 5 t </option>
+              <option value="electronics">Electronics · 3 t </option>
+              <option value="medicine">Medicine · 2 t </option>
+              <option value="construction">Construction materials · 25 t </option>
+              <option value="grain">Grain · 30 t </option>
+            </select>
+
+            <label for="mapCargoWeight">Cargo weight</label>
+            <input
+              id="mapCargoWeight"
+              type="number"
+              min="1"
+              max="30000"
+              step="500"
+              value="10000"
+            />
+
+            <div class="map-estimate" id="mapEstimate" aria-live="polite">
+              Select a vehicle to view the trip account.
+            </div>
+
+            <button class="map-dispatch" id="dispatchTruck" type="button">
+              Dispatch Truck
+            </button>
+            <p class="map-notice" id="mapNotice" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="map-card">
+            <h2>Truck trips</h2>
+            <div id="activeRoutes" class="active-routes">
+              <p class="map-empty">No active routes.</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================
+       FINANCE SCREEN
+  ========================= -->
+
+    <section class="utility-screen" id="financeScreen">
+      <header class="utility-header">
+        <button class="utility-back" data-back-panel="financeScreen" type="button">
+          <span data-i18n="backOffice">← OFFICE</span>
+        </button>
+        <div>
+          <div class="utility-title" data-i18n="financeTitle">FINANCE</div>
+          <div class="utility-subtitle" data-i18n="financeSubtitle">
+            Company money overview
+          </div>
+        </div>
+        <div class="utility-balance" id="financeBalance">$0</div>
+      </header>
+
+      <main class="utility-content">
+        <div class="finance-grid">
+          <article class="finance-card">
+            <span data-i18n="currentBalance">Current balance</span>
+            <strong id="financeCurrentBalance">$0</strong>
+          </article>
+          <article class="finance-card">
+            <span data-i18n="totalIncome">Total income</span>
+            <strong id="financeIncome">$0</strong>
+          </article>
+          <article class="finance-card">
+            <span data-i18n="totalExpenses">Total expenses</span>
+            <strong id="financeExpenses">$0</strong>
+          </article>
+          <article class="finance-card finance-profit">
+            <span data-i18n="netProfit">Net profit</span>
+            <strong id="financeProfit">$0</strong>
+          </article>
+        </div>
+
+        <section class="finance-summary">
+          <h2 data-i18n="financialSummary">Financial summary</h2>
+          <p id="financeSummary" data-i18n="financeSummaryText">
+            Your company financial information will appear here.
+          </p>
+        </section>
+
+        <section class="finance-report">
+          <div class="finance-report-heading">
+            <div>
+              <h2 data-i18n="moneyReport">Money report</h2>
+              <p data-i18n="moneyReportHint">
+                See when money entered or left your company.
+              </p>
+            </div>
+            <button
+              id="financeReportToggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="financeReportPanel"
+              data-i18n="showReport"
+            >
+              Show report
+            </button>
+          </div>
+          <div id="financeReportPanel" class="finance-report-panel" hidden>
+            <canvas id="financeChart" width="900" height="260" aria-label="Finance chart"></canvas>
+            <div id="financeReportList" class="finance-report-list"></div>
+          </div>
+        </section>
+
+      </main>
+    </section>
+
+    <!-- =========================
+       CONTRACTS SCREEN
+  ========================= -->
+
+    <section class="utility-screen" id="contractsScreen">
+      <header class="utility-header">
+        <button class="utility-back" data-back-panel="contractsScreen" type="button">
+          <span data-i18n="backOffice">← OFFICE</span>
+        </button>
+        <div>
+          <div class="utility-title" data-i18n="contractsTitle">CONTRACTS</div>
+          <div class="utility-subtitle" data-i18n="contractsSubtitle">
+            Available and active cargo contracts
+          </div>
+        </div>
+        <div class="utility-balance" id="contractsBalance">$0</div>
+      </header>
+
+      <main class="utility-content">
+        <p id="contractNotice" class="contract-notice" role="status" aria-live="polite"></p>
+        <section class="contracts-section">
+          <div class="utility-section-title" data-i18n="availableContracts">
+            AVAILABLE CONTRACTS
+          </div>
+          <div class="contracts-grid" id="availableContracts"></div>
+        </section>
+
+        <section class="contracts-section">
+          <div class="utility-section-title" data-i18n="activeContracts">
+            ACTIVE CONTRACTS
+          </div>
+          <div class="contracts-grid" id="activeContracts">
+            <p class="utility-empty">No active contracts.</p>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <!-- =========================
+       SETTINGS SCREEN
+  ========================= -->
+
+    <section class="utility-screen" id="settingsScreen">
+      <header class="utility-header">
+        <button class="utility-back" data-back-panel="settingsScreen" type="button">
+          <span data-i18n="backOffice">← OFFICE</span>
+        </button>
+        <div>
+          <div class="utility-title" data-i18n="settingsTitle">SETTINGS</div>
+          <div class="utility-subtitle" data-i18n="settingsSubtitle">
+            Personalize your game
+          </div>
+        </div>
+        <div class="utility-balance" id="settingsBalance">$0</div>
+      </header>
+
+      <main class="utility-content settings-content">
+        <section class="settings-card">
+          <h2 data-i18n="gameOptions">Game options</h2>
+
+          <label class="setting-row" for="settingSound">
+            <span>
+              <strong data-i18n="soundEffects">Sound effects</strong>
+              <small data-i18n="soundEffectsHint">Play interface sounds</small>
+            </span>
+            <input id="settingSound" type="checkbox" />
+          </label>
+
+          <label class="setting-row" for="settingNotifications">
+            <span>
+              <strong data-i18n="notifications">Notifications</strong>
+              <small data-i18n="notificationsHint">
+                Show delivery and contract alerts
+              </small>
+            </span>
+            <input id="settingNotifications" type="checkbox" />
+          </label>
+
+          <label class="setting-row" for="settingCompact">
+            <span>
+              <strong data-i18n="compactInterface">Compact interface</strong>
+              <small data-i18n="compactInterfaceHint">
+                Use tighter spacing on smaller screens
+              </small>
+            </span>
+            <input id="settingCompact" type="checkbox" />
+          </label>
+        </section>
+
+        <section class="settings-card">
+          <h2 data-i18n="display">Display</h2>
+          <label class="setting-select" for="settingLanguage">
+            <span data-i18n="language">Language</span>
+            <select id="settingLanguage">
+              <option value="en" data-i18n="english">English</option>
+              <option value="uz" data-i18n="uzbek">Uzbek</option>
+              <option value="ru" data-i18n="russian">Russian</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="settings-card">
+          <h2 data-i18n="soundVolume">Sound volume</h2>
+          <label class="setting-select" for="settingVolume">
+            <span data-i18n="volume">Volume</span>
+            <input id="settingVolume" type="range" min="0" max="100" value="60" />
+          </label>
+        </section>
+
+        <section class="settings-card">
+          <h2 data-i18n="saveSlots">Save slots</h2>
+          <div class="save-slot-grid">
+            <div class="save-slot">
+              <strong>Slot 1</strong>
+              <button type="button" data-save-slot="1" data-i18n="save">Save</button>
+              <button type="button" data-load-slot="1" data-i18n="load">Load</button>
+            </div>
+            <div class="save-slot">
+              <strong>Slot 2</strong>
+              <button type="button" data-save-slot="2" data-i18n="save">Save</button>
+              <button type="button" data-load-slot="2" data-i18n="load">Load</button>
+            </div>
+            <div class="save-slot">
+              <strong>Slot 3</strong>
+              <button type="button" data-save-slot="3" data-i18n="save">Save</button>
+              <button type="button" data-load-slot="3" data-i18n="load">Load</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-card danger-card">
+          <h2 data-i18n="saveManagement">Save management</h2>
+          <button id="resetSaveButton" class="danger-button" type="button" data-i18n="resetSave">
+            Reset save
+          </button>
+          <button id="deleteSaveButton" class="danger-button" type="button" data-i18n="deleteSave">
+            Delete save
+          </button>
+        </section>
+      </main>
+    </section>
+
+    <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/trucks.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/fleet.js"></script>
+    <script src="js/employees.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="./js/map.js"></script>
+    <script src="./js/office-panels.js"></script>
+    <script src="./js/game-enhancements.js"></script>
+  </body>
+</html>

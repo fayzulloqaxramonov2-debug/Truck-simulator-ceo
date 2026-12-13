@@ -1,0 +1,729 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+* ::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #05070a;
+  color: #ffffff;
+}
+
+/* =========================
+   COMMON
+========================= */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus,
+input:focus,
+select:focus {
+  outline: none;
+}
+
+/* =========================
+   MAIN MENU
+========================= */
+
+main {
+  width: 100%;
+  height: 100vh;
+}
+
+.menu-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #101720 0%, #05070a 65%);
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.logo-main {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.logo-sub {
+  font-size: 22px;
+  letter-spacing: 12px;
+  margin-left: 10px;
+  color: #94a1af;
+}
+
+.tagline {
+  color: #8190a0;
+  margin-bottom: 40px;
+  letter-spacing: 3px;
+}
+
+.menu-buttons {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-buttons button {
+  width: 100%;
+  height: 55px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #101720;
+  color: white;
+  font-size: 16px;
+  text-align: left;
+  padding: 0 20px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.menu-buttons button span {
+  display: inline-block;
+  width: 30px;
+  color: #94a1af;
+}
+
+.menu-buttons button:hover {
+  background: #0a0e13;
+  border-color: rgba(255, 255, 255, 0.08);
+  transform: translateX(3px);
+}
+
+.version {
+  position: absolute;
+  bottom: 20px;
+  color: #8190a0;
+  font-size: 12px;
+}
+
+/* =========================
+   COMPANY CREATION
+========================= */
+
+.company-creation {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #05070a;
+  border-radius: 30px;
+  overflow: hidden;
+  z-index: 50;
+}
+
+.company-creation.active {
+  display: flex;
+}
+
+.creation-panel {
+  width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 35px;
+  background: #101720;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.back-button {
+  border: none;
+  background: transparent;
+  color: #94a1af;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.back-button:hover {
+  color: white;
+}
+
+.creation-header {
+  margin-bottom: 30px;
+}
+
+.creation-title {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.creation-subtitle {
+  margin-top: 7px;
+  color: #8190a0;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  color: #94a1af;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #293747;
+  border-radius: 5px;
+  background: #080d12;
+  color: white;
+}
+
+.difficulty-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.difficulty {
+  width: 100%;
+  padding: 13px;
+  text-align: left;
+  border: 1px solid #293747;
+  border-radius: 5px;
+  background: #080d12;
+  color: white;
+}
+
+.difficulty strong,
+.difficulty span {
+  display: block;
+}
+
+.difficulty span {
+  margin-top: 4px;
+  color: #8190a0;
+  font-size: 12px;
+}
+
+.difficulty.active {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: #0a0e13;
+}
+
+.start-company {
+  width: 100%;
+  height: 50px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  background: #327c58;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.start-company:hover {
+  background: #3b9568;
+}
+
+/* =========================
+   CEO OFFICE
+========================= */
+
+.ceo-office {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  background: #05070a;
+  border-radius: 30px;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.ceo-office.active {
+  display: flex;
+}
+
+.office-header {
+  min-height: 80px;
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #202c38;
+  background: rgba(8, 12, 17, 0.97);
+}
+
+.office-title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.office-company {
+  margin-top: 5px;
+  color: #8190a0;
+}
+
+.office-ceo {
+  color: #aab6c2;
+}
+
+.office-content {
+  width: min(1200px, 95%);
+  margin: 35px auto;
+  overflow-y: auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.stat-card,
+.info-card {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  background: #101720;
+}
+
+.stat-card span,
+.info-card span {
+  display: block;
+  color: #94a1af;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.stat-card strong,
+.info-card strong {
+  font-size: 21px;
+}
+
+.company-info {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.office-actions {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.office-actions button {
+  height: 65px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  background: #101720;
+  color: white;
+  font-size: 15px;
+}
+
+.office-actions button:hover {
+  background: #0a0e13;
+}
+
+.office-actions span {
+  margin-right: 8px;
+}
+
+/* =========================
+   BRANDS
+========================= */
+
+.panel-title {
+  margin-bottom: 15px;
+  color: #94a1af;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.brand-button {
+  width: 100%;
+  height: 42px;
+  margin-bottom: 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #aab6c2;
+  text-align: left;
+  padding: 0 12px;
+}
+
+.brand-button:hover {
+  background: #0a0e13;
+  color: white;
+}
+
+.brand-button.active {
+  background: rgba(50, 124, 88, 0.25);
+  border-color: rgba(99, 198, 141, 0.25);
+  color: white;
+}
+
+/* =========================
+   CENTER TRUCK AREA
+========================= */
+
+.truck-list {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 22px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #0a0e13;
+}
+
+/* scrollbar */
+
+.truck-list::-webkit-scrollbar {
+  display: none;
+}
+
+.truck-list::-webkit-scrollbar-track {
+  background: #080d12;
+}
+
+.truck-list::-webkit-scrollbar-thumb {
+  background: #26313c;
+  border-radius: 10px;
+}
+
+.truck-list::-webkit-scrollbar-thumb:hover {
+  background: #63c68d;
+}
+
+.market-section {
+  padding-bottom: 50px;
+}
+
+/* =========================
+   MY FLEET
+========================= */
+
+.owned-truck-card {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  background: #101720;
+}
+
+.owned-truck-card .truck-brand {
+  color: #94a1af;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.owned-truck-card .truck-name {
+  margin-top: 5px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.owned-truck-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.owned-truck-info div {
+  padding: 8px;
+  background: #080d12;
+  border-radius: 4px;
+}
+
+.owned-truck-info span {
+  display: block;
+  color: #94a1af;
+  font-size: 10px;
+}
+
+.owned-truck-info strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+/* =========================
+   TRUCK MARKET
+========================= */
+
+#truckList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* =========================
+   TRUCK CARD
+========================= */
+
+.truck-card {
+  width: 100%;
+  min-height: 105px;
+  flex-shrink: 0;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  background: #101720;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.truck-card:hover {
+  background: #0a0e13;
+  border-color: rgba(99, 198, 141, 0.25);
+  transform: translateX(2px);
+}
+
+.truck-card .truck-brand {
+  color: #94a1af;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.truck-card .truck-name {
+  margin-top: 7px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.truck-card .truck-price {
+  margin-top: 10px;
+  color: #b7c3cf;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* =========================
+   RIGHT DETAILS
+========================= */
+
+.truck-details {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0a0e13;
+}
+
+.truck-details::-webkit-scrollbar {
+  width: 8px;
+}
+
+.truck-details::-webkit-scrollbar-thumb {
+  background: #26313c;
+  border-radius: 10px;
+}
+
+.empty-details {
+  padding: 30px 10px;
+  color: #94a1af;
+  text-align: center;
+}
+
+/* =========================
+   DETAILS
+========================= */
+
+.detail-brand {
+  color: #94a1af;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.detail-name {
+  margin-top: 8px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.detail-stats {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.detail-stat span {
+  color: #94a1af;
+}
+
+.detail-stat strong {
+  color: white;
+}
+
+.buy-truck {
+  width: 100%;
+  height: 48px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 5px;
+  background: #327c58;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buy-truck:hover {
+  background: #3b9568;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+  .stats-grid,
+  .company-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 750px) {
+  .menu-buttons {
+    width: calc(100% - 32px);
+    max-width: 320px;
+  }
+
+  .logo-main {
+    font-size: clamp(30px, 9vw, 42px);
+    letter-spacing: 3px;
+  }
+
+  .logo-sub {
+    font-size: 17px;
+    letter-spacing: 8px;
+  }
+
+  .tagline {
+    margin-bottom: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .creation-panel {
+    width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+    padding: 24px 20px;
+  }
+
+  .office-header {
+    min-height: 72px;
+    padding: 0 16px;
+  }
+
+  .office-content {
+    flex: 1;
+    min-height: 0;
+    margin: 16px auto;
+  }
+
+  .truck-details {
+    display: none;
+  }
+
+  .office-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .logo-main {
+    font-size: clamp(25px, 8vw, 34px);
+    letter-spacing: 2px;
+  }
+
+  .logo-sub {
+    font-size: 15px;
+    letter-spacing: 6px;
+  }
+
+  .menu-buttons button {
+    height: 52px;
+    padding: 0 16px;
+  }
+
+  .creation-title {
+    font-size: 24px;
+  }
+
+  .office-header {
+    min-height: 68px;
+    padding: 0 12px;
+  }
+
+  .office-title {
+    font-size: 18px;
+  }
+
+  .office-company,
+  .office-ceo {
+    font-size: 12px;
+  }
+
+  .office-content {
+    width: calc(100% - 20px);
+    margin: 10px auto;
+  }
+
+  .stats-grid,
+  .company-info {
+    grid-template-columns: 1fr;
+  }
+
+  .office-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(5, 7, 10, 0.96);
+  }
+
+  .office-actions button {
+    height: 54px;
+    padding: 6px;
+    font-size: 12px;
+  }
+}

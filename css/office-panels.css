@@ -1,0 +1,531 @@
+.utility-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+
+  display: none;
+  flex-direction: column;
+
+  background: #05070a;
+  color: #ffffff;
+
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.utility-screen.active {
+  display: flex;
+}
+
+.utility-header {
+  flex: 0 0 76px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 12, 17, 0.97);
+}
+
+.utility-back {
+  border: 0;
+  background: transparent;
+  color: #94a1af;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.utility-back:hover {
+  color: #ffffff;
+}
+
+.utility-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.utility-subtitle {
+  margin-top: 4px;
+  color: #8190a0;
+  font-size: 12px;
+}
+
+.utility-balance {
+  margin-left: auto;
+  color: #c6f0d2;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.utility-content {
+  width: min(1100px, 100%);
+  flex: 1;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.finance-grid,
+.contracts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.finance-card,
+.finance-summary,
+.finance-report,
+.settings-card,
+.contract-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: #101720;
+}
+
+.finance-card {
+  padding: 18px;
+}
+
+.finance-card span {
+  display: block;
+  margin-bottom: 10px;
+  color: #94a1af;
+  font-size: 12px;
+}
+
+.finance-card strong {
+  font-size: 22px;
+}
+
+.finance-profit strong {
+  color: #63c68d;
+}
+
+.finance-summary,
+.finance-report,
+.settings-card {
+  margin-top: 14px;
+  padding: 20px;
+}
+
+.finance-summary h2,
+.finance-report h2,
+.settings-card h2 {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.finance-summary p {
+  color: #94a1af;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.finance-report-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.finance-report-heading p {
+  color: #94a1af;
+  font-size: 12px;
+}
+
+.finance-report-heading button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  background: #080d12;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.finance-report-heading button:hover {
+  background: #101720;
+}
+
+.finance-report-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.finance-report-list {
+  display: grid;
+  gap: 10px;
+}
+
+.finance-report-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.finance-report-item strong {
+  display: block;
+  font-size: 13px;
+}
+
+.finance-report-item span {
+  display: block;
+  margin-top: 4px;
+  color: #94a1af;
+  font-size: 11px;
+}
+
+.finance-report-item .income {
+  color: #63c68d;
+}
+
+.finance-report-item .expense {
+  color: #ff9a9a;
+}
+
+#financeChart {
+  width: 100%;
+  height: 260px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  background: #080d12;
+}
+
+.toast-container {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100% - 36px));
+  pointer-events: none;
+}
+
+.toast {
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: #101720;
+  color: #ffffff;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  animation: toast-in 0.2s ease;
+}
+
+.toast.success {
+  border-color: rgba(99, 198, 141, 0.35);
+}
+
+.toast.error {
+  border-color: rgba(255, 154, 154, 0.35);
+}
+
+.save-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.save-slot {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: #080d12;
+}
+
+.save-slot button,
+.danger-button {
+  min-height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  background: #101720;
+  color: #ffffff;
+}
+
+.danger-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.danger-card h2 {
+  grid-column: 1 / -1;
+}
+
+.danger-button {
+  border-color: rgba(255, 154, 154, 0.25);
+  color: #ff9a9a;
+}
+
+.driver-assignment {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.driver-truck-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid #293747;
+  border-radius: 6px;
+  background: #080d12;
+  color: #ffffff;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.contracts-section {
+  margin-bottom: 26px;
+}
+
+.contract-notice {
+  min-height: 20px;
+  margin-bottom: 14px;
+  color: #ff9a9a;
+  font-size: 12px;
+}
+
+.utility-section-title {
+  margin-bottom: 12px;
+  color: #94a1af;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.contracts-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.contract-card {
+  padding: 16px;
+}
+
+.contract-card h3 {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.contract-card p {
+  min-height: 38px;
+  color: #94a1af;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.contract-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0;
+  color: #b7c3cf;
+  font-size: 12px;
+}
+
+.contract-time {
+  margin: -4px 0 14px;
+  color: #63c68d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.contract-requirement {
+  margin: -4px 0 14px;
+  color: #94a1af;
+  font-size: 11px;
+}
+
+.contract-card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.contract-card button {
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: #327c58;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.contract-card button:hover {
+  background: #3b9568;
+}
+
+.utility-empty {
+  grid-column: 1 / -1;
+  padding: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #94a1af;
+  text-align: center;
+}
+
+.settings-content {
+  max-width: 760px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.setting-row strong,
+.setting-row small {
+  display: block;
+}
+
+.setting-row small {
+  margin-top: 4px;
+  color: #94a1af;
+  font-size: 11px;
+}
+
+.setting-row input {
+  width: 22px;
+  height: 22px;
+  accent-color: #327c58;
+}
+
+.setting-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.setting-select select {
+  min-width: 150px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid #293747;
+  border-radius: 6px;
+  background: #080d12;
+  color: #ffffff;
+}
+
+.compact-interface .utility-content {
+  padding: 10px;
+}
+
+.compact-interface .finance-card,
+.compact-interface .finance-summary,
+.compact-interface .settings-card,
+.compact-interface .contract-card {
+  padding: 12px;
+}
+
+@media (max-width: 760px) {
+  .utility-header {
+    flex-basis: 68px;
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .utility-content {
+    padding: 14px;
+  }
+
+  .finance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contracts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .save-slot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .utility-header {
+    flex-basis: 64px;
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .utility-back {
+    font-size: 11px;
+  }
+
+  .utility-title {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+
+  .utility-subtitle {
+    display: none;
+  }
+
+  .utility-balance {
+    font-size: 12px;
+  }
+
+  .utility-content {
+    padding: 10px;
+  }
+
+  .finance-grid,
+  .contracts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-card {
+    padding: 14px;
+  }
+
+  .finance-card strong {
+    font-size: 19px;
+  }
+
+  .finance-report-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .finance-report-heading button {
+    width: 100%;
+  }
+
+  .setting-select {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .setting-select select {
+    width: 100%;
+  }
+
+  .danger-card {
+    grid-template-columns: 1fr;
+  }
+}

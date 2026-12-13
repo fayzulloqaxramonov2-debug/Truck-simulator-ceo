@@ -1,0 +1,801 @@
+/* =========================================================
+   GLOBAL EMPIRE: CEO
+   FLEET CSS
+========================================================= */
+
+/* =========================================================
+   FLEET SCREEN
+========================================================= */
+
+.fleet-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+
+  display: none;
+
+  width: 100%;
+  height: 100vh;
+
+  background: #05070a;
+  color: #ffffff;
+
+  border-radius: 30px;
+  overflow: hidden;
+}
+.fleet-screen::-webkit-scrollbar {
+  display: none;
+}
+.fleet-screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================
+   FLEET HEADER
+========================================================= */
+
+.fleet-header {
+  flex: 0 0 90px;
+
+  width: 100%;
+  height: 90px;
+  min-height: 90px;
+
+  padding: 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(8, 12, 17, 0.97);
+}
+
+.back-fleet {
+  flex: 0 0 auto;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #94a1af;
+
+  cursor: pointer;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.back-fleet:hover {
+  color: #ffffff;
+}
+
+.fleet-header > div {
+  min-width: 0;
+}
+
+.fleet-title {
+  font-size: 20px;
+  font-weight: 800;
+
+  letter-spacing: 3px;
+}
+
+.fleet-subtitle {
+  margin-top: 5px;
+
+  color: #8190a0;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fleet-balance {
+  flex: 0 0 auto;
+
+  margin-left: 20px;
+
+  font-size: 19px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   MAIN FLEET LAYOUT
+========================================================= */
+
+.fleet-layout {
+  flex: 1;
+
+  width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 20px;
+
+  display: grid;
+
+  grid-template-columns:
+    190px
+    minmax(0, 1fr)
+    350px;
+
+  gap: 15px;
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   COMMON PANELS
+========================================================= */
+
+.fleet-brands,
+.truck-list,
+.truck-details {
+  min-width: 0;
+  min-height: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 12px;
+
+  background: #101720;
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   BRANDS
+========================================================= */
+
+.fleet-brands {
+  padding: 20px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.fleet-brands::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =========================================================
+   PANEL TITLE
+========================================================= */
+
+.fleet-screen .panel-title {
+  margin-bottom: 18px;
+
+  color: #94a1af;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+}
+
+/* =========================================================
+   BRAND BUTTONS
+========================================================= */
+
+.brand-button {
+  width: 100%;
+  height: 45px;
+
+  margin-bottom: 8px;
+
+  padding: 0 14px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #aab6c2;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.brand-button:hover {
+  background: rgba(255, 255, 255, 0.04);
+
+  color: #ffffff;
+}
+
+.brand-button.active {
+  background: rgba(50, 124, 88, 0.25);
+
+  border-color: rgba(99, 198, 141, 0.25);
+
+  color: #ffffff;
+}
+
+/* =========================================================
+   CENTER TRUCK AREA
+========================================================= */
+
+.truck-list {
+  height: 100%;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) rgba(255, 255, 255, 0.04);
+}
+
+.truck-list::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* =========================================================
+   FLEET SECTIONS
+========================================================= */
+
+.fleet-section {
+  width: 100%;
+
+  min-width: 0;
+
+  margin-bottom: 25px;
+}
+
+.fleet-section[hidden] {
+  display: none;
+}
+
+.fleet-view-button {
+  font-weight: 700;
+}
+
+.fleet-brands .fleet-view-button {
+  margin-bottom: 8px;
+}
+
+.fleet-brands .fleet-brands-title {
+  margin-top: 18px;
+}
+
+.market-section {
+  min-height: 0;
+
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   MY FLEET
+========================================================= */
+
+#myFleet {
+  width: 100%;
+
+  min-width: 0;
+}
+
+.empty-fleet {
+  width: 100%;
+
+  min-height: 75px;
+
+  padding: 20px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+
+  border-radius: 10px;
+
+  color: #94a1af;
+
+  font-size: 12px;
+
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   OWNED TRUCK
+========================================================= */
+
+.owned-truck-card {
+  width: 100%;
+
+  margin-bottom: 10px;
+
+  padding: 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 10px;
+
+  background: #080d12;
+
+  box-sizing: border-box;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.owned-truck-card:hover {
+  background: #101720;
+
+  border-color: rgba(99, 198, 141, 0.25);
+}
+
+.owned-truck-card .truck-brand {
+  color: #94a1af;
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+}
+
+.owned-truck-card .truck-name {
+  margin-top: 5px;
+
+  font-size: 17px;
+
+  font-weight: 700;
+}
+
+.owned-truck-info {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 8px;
+
+  margin-top: 14px;
+}
+
+.owned-truck-info > div {
+  min-width: 0;
+
+  padding: 9px;
+
+  border-radius: 7px;
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.owned-truck-info span {
+  display: block;
+
+  color: #94a1af;
+
+  font-size: 9px;
+}
+
+.owned-truck-info strong {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #ffffff;
+
+  font-size: 11px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TRUCK MARKET
+========================================================= */
+
+#truckList {
+  width: 100%;
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding-bottom: 25px;
+}
+
+/* =========================================================
+   TRUCK CARD
+========================================================= */
+
+#truckList .truck-card {
+  width: 100%;
+
+  min-width: 0;
+  min-height: 105px;
+
+  flex: 0 0 auto;
+
+  padding: 18px;
+
+  margin: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 10px;
+
+  background: #080d12;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#truckList .truck-card:hover {
+  transform: translateX(3px);
+
+  background: #101720;
+
+  border-color: rgba(99, 198, 141, 0.25);
+}
+
+/* =========================================================
+   TRUCK TEXT
+========================================================= */
+
+#truckList .truck-brand {
+  color: #94a1af;
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+}
+
+#truckList .truck-name {
+  margin-top: 6px;
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  font-weight: 700;
+}
+
+#truckList .truck-price {
+  margin-top: 12px;
+
+  color: #b7c3cf;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   RIGHT DETAILS
+========================================================= */
+
+.truck-details {
+  padding: 20px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.truck-details::-webkit-scrollbar {
+  width: 8px;
+}
+
+.truck-details::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.truck-details::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+
+  border-radius: 10px;
+}
+
+/* =========================================================
+   DETAILS CONTENT
+========================================================= */
+
+#truckDetails {
+  width: 100%;
+
+  min-width: 0;
+}
+
+.empty-details {
+  min-height: 250px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #94a1af;
+
+  font-size: 13px;
+
+  text-align: center;
+}
+
+.detail-brand {
+  color: #94a1af;
+
+  font-size: 12px;
+
+  letter-spacing: 1px;
+}
+
+.detail-name {
+  margin-top: 7px;
+
+  color: #ffffff;
+
+  font-size: 25px;
+
+  font-weight: 800;
+}
+
+.detail-stats {
+  margin-top: 28px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.detail-stat {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 13px;
+
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.detail-stat span {
+  color: #94a1af;
+
+  font-size: 11px;
+}
+
+.detail-stat strong {
+  color: #ffffff;
+
+  font-size: 12px;
+
+  text-align: right;
+}
+
+/* =========================================================
+   BUY BUTTON
+========================================================= */
+
+.buy-truck {
+  width: 100%;
+
+  height: 48px;
+
+  margin-top: 25px;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  background: #327c58;
+
+  color: #ffffff;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.buy-truck:hover {
+  background: #3b9568;
+
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+  .fleet-layout {
+    grid-template-columns:
+      160px
+      minmax(0, 1fr)
+      280px;
+
+    gap: 12px;
+
+    padding: 15px;
+  }
+
+  .truck-list,
+  .fleet-brands,
+  .truck-details {
+    padding: 15px;
+  }
+
+  .owned-truck-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .fleet-layout {
+    grid-template-columns:
+      130px
+      minmax(0, 1fr);
+
+    gap: 10px;
+  }
+
+  .truck-details {
+    display: none;
+  }
+
+  .fleet-header {
+    padding: 0 20px;
+  }
+
+  .fleet-title {
+    font-size: 18px;
+  }
+
+  .fleet-balance {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 550px) {
+  .fleet-header {
+    flex: 0 0 75px;
+
+    height: 75px;
+    min-height: 75px;
+
+    padding: 0 12px;
+
+    gap: 10px;
+  }
+
+  .fleet-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+
+    padding: 10px;
+  }
+
+  .fleet-brands {
+    display: flex;
+
+    height: auto;
+    max-height: 60px;
+
+    padding: 8px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    white-space: nowrap;
+  }
+
+  .fleet-brands .panel-title {
+    display: none;
+  }
+
+  .brand-button {
+    flex: 0 0 auto;
+
+    width: auto;
+    min-width: 90px;
+
+    margin: 0;
+
+    text-align: center;
+  }
+
+  .truck-list {
+    padding: 12px;
+  }
+
+  .owned-truck-info {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fleet-subtitle {
+    display: none;
+  }
+
+  .fleet-title {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .fleet-balance {
+    margin-left: 10px;
+    font-size: 14px;
+  }
+}
+.menu {
+  z-index: 1;
+}
+
+.ceo-office {
+  z-index: 20;
+}
+
+.fleet-screen {
+  z-index: 30 !important;
+}
+
+.fleet-screen.active {
+  display: flex !important;
+}
+
+.fleet-screen,
+.fleet-screen * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.fleet-screen::-webkit-scrollbar,
+.fleet-screen *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

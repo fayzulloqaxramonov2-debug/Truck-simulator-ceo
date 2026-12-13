@@ -1,0 +1,936 @@
+/* =========================================================
+   GLOBAL EMPIRE: CEO
+   EMPLOYEES CSS
+========================================================= */
+
+
+/* =========================================================
+   EMPLOYEES SCREEN
+========================================================= */
+
+.employees-screen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 40;
+
+    display: none;
+
+    width: 100%;
+    height: 100vh;
+
+    background: #05070a;
+    color: #ffffff;
+
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.employees-screen.active {
+    display: flex !important;
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.employees-header {
+    flex: 0 0 90px;
+
+    width: 100%;
+    height: 90px;
+    min-height: 90px;
+
+    padding: 0 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(8, 12, 17, 0.97);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-sizing: border-box;
+}
+
+.back-employees {
+    flex: 0 0 auto;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #94a1af;
+
+    cursor: pointer;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: color 0.2s ease;
+}
+
+.back-employees:hover {
+    color: #ffffff;
+}
+
+.employees-header > div {
+    min-width: 0;
+}
+
+.employees-title {
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.employees-subtitle {
+    margin-top: 5px;
+
+    max-width: 400px;
+
+    color: #8190a0;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.employees-balance {
+    flex: 0 0 auto;
+
+    margin-left: 20px;
+
+    color: #ffffff;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.employees-layout {
+    flex: 1;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 20px;
+
+    display: grid;
+
+    grid-template-columns:
+        190px
+        minmax(0, 1fr)
+        350px;
+
+    gap: 15px;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   COMMON PANELS
+========================================================= */
+
+.employees-menu,
+.employees-list,
+.employee-details {
+
+    min-width: 0;
+    min-height: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 12px;
+
+    background: #101720;
+
+    box-sizing: border-box;
+}
+
+.employee-section[hidden] {
+    display: none;
+}
+
+.employee-view-button {
+    width: 100%;
+    height: 45px;
+    margin-bottom: 8px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #aab6c2;
+    text-align: left;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.employee-view-button:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+}
+
+.employee-view-button.active {
+    background: rgba(50, 124, 88, 0.25);
+    border-color: rgba(99, 198, 141, 0.25);
+    color: #ffffff;
+}
+
+.employee-departments-title {
+    margin-top: 18px;
+}
+
+
+/* =========================================================
+   LEFT MENU
+========================================================= */
+
+.employees-menu {
+    padding: 20px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.employees-menu::-webkit-scrollbar {
+    width: 7px;
+}
+
+.employees-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.employees-menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+
+    border-radius: 10px;
+}
+
+.employees-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.30);
+}
+
+
+/* =========================================================
+   PANEL TITLE
+========================================================= */
+
+.employees-screen .panel-title {
+    margin-bottom: 18px;
+
+    color: #94a1af;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================================
+   CATEGORY BUTTONS
+========================================================= */
+
+.employee-category {
+
+    width: 100%;
+    height: 45px;
+
+    margin-bottom: 8px;
+
+    padding: 0 14px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #aab6c2;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.employee-category:hover {
+
+    background: rgba(255, 255, 255, 0.04);
+
+    color: #ffffff;
+}
+
+.employee-category.active {
+
+    background: rgba(50, 124, 88, 0.25);
+
+    border-color: rgba(99, 198, 141, 0.25);
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   CENTER EMPLOYEE LIST
+========================================================= */
+
+.employees-list {
+
+    height: 100%;
+
+    padding: 20px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(255, 255, 255, 0.28)
+        rgba(255, 255, 255, 0.04);
+}
+
+.employees-list::-webkit-scrollbar {
+    width: 9px;
+}
+
+.employees-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+
+    border-radius: 10px;
+}
+
+.employees-list::-webkit-scrollbar-thumb {
+
+    background: rgba(255, 255, 255, 0.28);
+
+    border-radius: 10px;
+}
+
+.employees-list::-webkit-scrollbar-thumb:hover {
+
+    background: rgba(255, 255, 255, 0.42);
+}
+
+
+/* =========================================================
+   EMPLOYEE LIST
+========================================================= */
+
+#employeeList {
+
+    width: 100%;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding-bottom: 25px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   EMPTY EMPLOYEES
+========================================================= */
+
+.empty-employees {
+
+    width: 100%;
+
+    min-height: 90px;
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+
+    color: #94a1af;
+
+    font-size: 12px;
+
+    text-align: center;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   EMPLOYEE CARD
+========================================================= */
+
+.employee-card,
+.employee-market-card {
+
+    width: 100%;
+
+    min-width: 0;
+
+    flex: 0 0 auto;
+
+    padding: 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+
+    background: #080d12;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.employee-card:hover,
+.employee-market-card:hover {
+
+    transform: translateX(3px);
+
+    background: #101720;
+
+    border-color: rgba(99, 198, 141, 0.25);
+}
+
+
+/* =========================================================
+   EMPLOYEE CATEGORY
+========================================================= */
+
+.employee-category-name {
+
+    color: #94a1af;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   EMPLOYEE NAME
+========================================================= */
+
+.employee-name {
+
+    margin-top: 6px;
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   EMPLOYEE INFO
+========================================================= */
+
+.employee-info {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin-top: 14px;
+}
+
+.employee-info > div {
+
+    min-width: 0;
+
+    padding: 9px;
+
+    border-radius: 7px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.employee-info span {
+
+    display: block;
+
+    color: #94a1af;
+
+    font-size: 9px;
+}
+
+.employee-info strong {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #ffffff;
+
+    font-size: 11px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   EMPLOYEE MARKET PRICE
+========================================================= */
+
+.employee-price {
+
+    margin-top: 12px;
+
+    color: #b7c3cf;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RIGHT DETAILS
+========================================================= */
+
+.employee-details {
+
+    padding: 20px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(255, 255, 255, 0.25)
+        transparent;
+}
+
+.employee-details::-webkit-scrollbar {
+    width: 8px;
+}
+
+.employee-details::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.employee-details::-webkit-scrollbar-thumb {
+
+    background: rgba(255, 255, 255, 0.22);
+
+    border-radius: 10px;
+}
+
+.employee-details::-webkit-scrollbar-thumb:hover {
+
+    background: rgba(255, 255, 255, 0.35);
+}
+
+
+/* =========================================================
+   DETAILS
+========================================================= */
+
+#employeeDetails {
+
+    width: 100%;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   EMPTY DETAILS
+========================================================= */
+
+.empty-employee-details {
+
+    min-height: 250px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #94a1af;
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   DETAIL CATEGORY
+========================================================= */
+
+.detail-category {
+
+    color: #94a1af;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   DETAIL NAME
+========================================================= */
+
+.employee-details .detail-name {
+
+    margin-top: 7px;
+
+    color: #ffffff;
+
+    font-size: 25px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   DETAIL STATS
+========================================================= */
+
+.employee-detail-stats {
+
+    margin-top: 28px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.employee-detail-stat {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 13px;
+
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.employee-detail-stat span {
+
+    color: #94a1af;
+
+    font-size: 11px;
+}
+
+.employee-detail-stat strong {
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   HIRE BUTTON
+========================================================= */
+
+.hire-employee {
+
+    width: 100%;
+
+    height: 48px;
+
+    margin-top: 25px;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    background: #327c58;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.hire-employee:hover {
+
+    background: #3b9568;
+
+    transform: translateY(-1px);
+}
+
+.hire-employee:active {
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .employees-layout {
+
+        grid-template-columns:
+            160px
+            minmax(0, 1fr)
+            280px;
+
+        gap: 12px;
+
+        padding: 15px;
+    }
+
+    .employees-menu,
+    .employees-list,
+    .employee-details {
+
+        padding: 15px;
+    }
+
+    .employee-info {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 750px) {
+
+    .employees-layout {
+
+        grid-template-columns:
+            130px
+            minmax(0, 1fr);
+
+        gap: 10px;
+    }
+
+    .employee-details {
+
+        display: none;
+    }
+
+    .employees-header {
+
+        padding: 0 20px;
+    }
+
+    .employees-title {
+
+        font-size: 18px;
+    }
+
+    .employees-balance {
+
+        font-size: 16px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 550px) {
+
+    .employees-header {
+
+        flex: 0 0 75px;
+
+        height: 75px;
+        min-height: 75px;
+
+        padding: 0 12px;
+
+        gap: 10px;
+    }
+
+    .employees-layout {
+
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+
+        padding: 10px;
+    }
+
+    .employees-menu {
+
+        display: flex;
+
+        height: auto;
+        max-height: 60px;
+
+        padding: 8px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        white-space: nowrap;
+    }
+
+    .employees-menu .panel-title {
+
+        display: none;
+    }
+
+    .employee-category {
+
+        flex: 0 0 auto;
+
+        width: auto;
+        min-width: 90px;
+
+        margin: 0;
+
+        text-align: center;
+    }
+
+    .employees-list {
+
+        padding: 12px;
+    }
+
+    .employee-info {
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .employees-subtitle {
+
+        display: none;
+    }
+
+    .employees-title {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .employees-balance {
+        margin-left: 10px;
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   LAYER FIX
+========================================================= */
+
+.menu {
+    z-index: 1;
+}
+
+.ceo-office {
+    z-index: 20;
+}
+
+.fleet-screen {
+    z-index: 30;
+}
+
+.employees-screen {
+    z-index: 40 !important;
+}
+
+.employees-screen.active {
+
+    display: flex !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+}
+
+.employees-screen,
+.employees-screen * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.employees-screen::-webkit-scrollbar,
+.employees-screen *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
