@@ -667,6 +667,15 @@ main {
 }
 
 @media (max-width: 550px) {
+  html,
+  body {
+    height: 100dvh;
+  }
+
+  main {
+    height: 100dvh;
+  }
+
   .logo-main {
     font-size: clamp(25px, 8vw, 34px);
     letter-spacing: 2px;
@@ -702,7 +711,8 @@ main {
 
   .office-content {
     width: calc(100% - 20px);
-    margin: 10px auto;
+    margin: 10px auto 0;
+    padding-bottom: 12px;
   }
 
   .stats-grid,
@@ -711,19 +721,18 @@ main {
   }
 
   .office-actions {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    padding: 10px;
-    border-radius: 12px;
-    background: rgba(5, 7, 10, 0.96);
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
   }
 
   .office-actions button {
-    height: 54px;
-    padding: 6px;
-    font-size: 12px;
+    min-height: 58px;
+    height: auto;
+    padding: 10px 8px;
+    font-size: 13px;
   }
 }

@@ -702,11 +702,15 @@
 }
 
 @media (max-width: 550px) {
-  .fleet-header {
-    flex: 0 0 75px;
+  .fleet-screen {
+    height: 100dvh;
+  }
 
-    height: 75px;
-    min-height: 75px;
+  .fleet-header {
+    flex: 0 0 64px;
+
+    height: 64px;
+    min-height: 64px;
 
     padding: 0 12px;
 
@@ -717,14 +721,14 @@
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
 
-    padding: 10px;
+    padding: 8px;
   }
 
   .fleet-brands {
     display: flex;
 
     height: auto;
-    max-height: 60px;
+    max-height: 56px;
 
     padding: 8px;
 
@@ -742,15 +746,16 @@
     flex: 0 0 auto;
 
     width: auto;
-    min-width: 90px;
+    min-width: 84px;
 
-    margin: 0;
+    margin: 0 2px 0 0;
+    height: 40px;
 
     text-align: center;
   }
 
   .truck-list {
-    padding: 12px;
+    padding: 10px;
   }
 
   .owned-truck-info {

@@ -267,6 +267,10 @@
 }
 
 @media (max-width: 550px) {
+  .map-screen {
+    height: 100dvh;
+  }
+
   .map-header {
     flex-basis: 64px;
     gap: 10px;
@@ -291,7 +295,7 @@
   }
 
   .map-workspace {
-    grid-template-rows: minmax(180px, 38%) minmax(0, 1fr);
+    grid-template-rows: minmax(190px, 42%) minmax(0, 1fr);
   }
 
   .map-sidebar {
@@ -300,7 +304,7 @@
   }
 
   .map-card {
-    padding: 12px;
+    padding: 14px;
   }
 
   .map-card select,

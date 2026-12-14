@@ -467,6 +467,10 @@
 }
 
 @media (max-width: 550px) {
+  .utility-screen {
+    height: 100dvh;
+  }
+
   .utility-header {
     flex-basis: 64px;
     gap: 10px;
@@ -492,6 +496,7 @@
 
   .utility-content {
     padding: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
   }
 
   .finance-grid,
@@ -522,6 +527,10 @@
   }
 
   .setting-select select {
+    width: 100%;
+  }
+
+  .setting-select input[type="range"] {
     width: 100%;
   }
 
