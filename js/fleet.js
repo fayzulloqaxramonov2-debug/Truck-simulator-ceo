@@ -585,6 +585,37 @@ function renderTrucks(brand) {
             );
 
 
+            var buyButton =
+                document.createElement("button");
+
+            buyButton.className =
+                "buy-truck";
+
+            buyButton.type =
+                "button";
+
+            buyButton.textContent =
+                fleetTranslate("buyTruckButton");
+
+
+            buyButton.addEventListener(
+                "click",
+                function (event) {
+
+                    event.stopPropagation();
+                    purchaseTruckFromMarket(
+                        truck
+                    );
+
+                }
+            );
+
+
+            card.appendChild(
+                buyButton
+            );
+
+
             card.addEventListener(
                 "click",
                 function () {
@@ -612,6 +643,76 @@ function renderTrucks(brand) {
 
 }
 
+function purchaseTruckFromMarket(truck) {
+
+    var company =
+        loadGame();
+
+
+    if (!company) {
+
+        alert(
+            fleetTranslate("noSavedGame")
+        );
+
+        return false;
+
+    }
+
+
+    var result =
+        buyTruck(
+            company,
+            truck.id
+        );
+
+
+    if (!result) {
+        return false;
+    }
+
+
+    var fleetBalance =
+        document.getElementById(
+            "fleetBalance"
+        );
+
+
+    if (fleetBalance) {
+        fleetBalance.textContent =
+            money(company.balance);
+    }
+
+
+    renderMyFleet(
+        company
+    );
+
+
+    if (
+        typeof updateOffice ===
+        "function"
+    ) {
+        updateOffice(
+            company
+        );
+    }
+
+
+    if (
+        typeof showToast ===
+        "function"
+    ) {
+        showToast(
+            fleetTranslate("truckPurchased"),
+            "success"
+        );
+    }
+
+
+    return true;
+
+}
 
 /* =========================================================
    TRUCK DETAILS

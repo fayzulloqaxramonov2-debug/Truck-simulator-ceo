@@ -500,6 +500,13 @@
   font-weight: 600;
 }
 
+#truckList .truck-card .buy-truck {
+  height: 40px;
+  min-height: 40px;
+  margin-top: 14px;
+  font-size: 11px;
+}
+
 /* =========================================================
    RIGHT DETAILS
 ========================================================= */
