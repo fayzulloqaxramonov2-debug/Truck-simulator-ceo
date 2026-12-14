@@ -560,11 +560,73 @@ function createEmployeeMarketCard(parent, employee) {
     addEmployeeInfo(card, employeeTranslate("reports"), employee.accountingCapacity);
   }
 
+  var hireButton =
+    document.createElement("button");
+
+  hireButton.type = "button";
+  hireButton.className = "hire-employee";
+  hireButton.textContent =
+    employeeTranslate("hireEmployee");
+
+  hireButton.addEventListener("click", function (event) {
+    event.stopPropagation();
+    hireEmployeeFromMarket(employee);
+  });
+
+  card.appendChild(hireButton);
+
   card.addEventListener("click", function () {
     showEmployeeDetails(employee);
   });
 
   parent.appendChild(card);
+}
+
+function hireEmployeeFromMarket(employee) {
+  var company =
+    typeof loadGame === "function"
+      ? loadGame()
+      : null;
+
+  if (!company) {
+    alert(employeeTranslate("noSavedGame"));
+    return false;
+  }
+
+  var result =
+    hireEmployee(company, employee.id);
+
+  if (!result) {
+    return false;
+  }
+
+  updateEmployeesBalance(company);
+
+  if (typeof updateOffice === "function") {
+    updateOffice(company);
+  }
+
+  renderEmployees(company);
+
+  var activeCategory =
+    document.querySelector(
+      ".employee-category[data-category].active"
+    );
+
+  renderEmployeeMarket(
+    activeCategory
+      ? activeCategory.dataset.category
+      : "ALL"
+  );
+
+  if (typeof showToast === "function") {
+    showToast(
+      employeeTranslate("employeePurchased"),
+      "success"
+    );
+  }
+
+  return true;
 }
 
 /* =========================================================

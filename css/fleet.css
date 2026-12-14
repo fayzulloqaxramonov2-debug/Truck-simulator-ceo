@@ -782,6 +782,13 @@
     margin-left: 10px;
     font-size: 14px;
   }
+
+  #truckList .truck-card .buy-truck {
+    position: sticky;
+    bottom: 8px;
+    z-index: 3;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  }
 }
 .menu {
   z-index: 1;
