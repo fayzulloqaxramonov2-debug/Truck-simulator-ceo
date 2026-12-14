@@ -3,7 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/x-icon" href="" />
+    <meta name="theme-color" content="#05070a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Global Empire" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+    <link rel="apple-touch-icon" href="assets/app-icon-192.png" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/fleet.css" />
     <link rel="stylesheet" href="css/emploees.css" />
@@ -55,6 +61,11 @@
           <button id="exitBtn">
             <span>×</span>
             Exit
+          </button>
+
+          <button id="installAppBtn" hidden>
+            <span>↓</span>
+            Install App
           </button>
         </div>
 
@@ -719,5 +730,6 @@
     <script src="./js/map.js"></script>
     <script src="./js/office-panels.js"></script>
     <script src="./js/game-enhancements.js"></script>
+    <script src="./js/pwa.js"></script>
   </body>
 </html>

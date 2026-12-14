@@ -109,6 +109,11 @@ main {
   transform: translateX(3px);
 }
 
+#installAppBtn {
+  border-color: rgba(99, 198, 141, 0.35);
+  background: rgba(50, 124, 88, 0.25);
+}
+
 .version {
   position: absolute;
   bottom: 20px;
